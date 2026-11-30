@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { categories, rooms } from "@/data/rooms";
+import { useEffect, useState } from "react";
+import { categories, rooms as initialRooms } from "@/data/rooms";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
 import Navbar from "@/components/shared/Navbar";
 import RoomGrid from "@/components/shared/RoomGrid";
 import SearchBar from "@/components/shared/SearchBar";
-
-interface HomeContentProps {
-  isLoading?: boolean;
-}
+import type { Room } from "@/types/room";
 
 const categoryIcons: Record<string, string> = {
   playa: "M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
@@ -21,8 +18,19 @@ const categoryIcons: Record<string, string> = {
   piscinas: "M3 5v13m6-13v13m6-13v13m6-13v13M2 10h20M2 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1",
 };
 
-const HomeContent = ({ isLoading = false }: HomeContentProps) => {
+const HomeContent = () => {
   const [searchText, setSearchText] = useState("");
+  const [rooms, setRooms] = useState<Room[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setRooms(initialRooms);
+      setIsLoading(false);
+    }, 1000);
+
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">
