@@ -51,7 +51,7 @@ const RoomDetailContent = () => {
               <div className="text-center">
                 <Link
                   href="/catalog"
-                  className="text-sm font-medium text-zinc-900 underline underline-offset-4"
+                  className="rounded-sm text-sm font-medium text-zinc-900 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
                 >
                   Volver al catálogo
                 </Link>

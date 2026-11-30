@@ -6,7 +6,7 @@ const Navbar = () => (
       <Link
         href="/"
         aria-label="Airbnb, ir al inicio"
-        className="col-start-1 row-start-1 flex items-center gap-2 text-rose-500"
+        className="col-start-1 row-start-1 flex items-center gap-2 rounded-sm text-rose-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
       >
         <svg aria-hidden="true" viewBox="0 0 36 36" className="h-9 w-9" fill="none">
           <path d="M18 3.75c-1.7 0-3.3 1.1-4.2 3.1L6.7 22.1c-1.4 3.2.3 6.4 3.6 6.4 1.8 0 3.2-1.2 4.7-3.2l3-4.4 3 4.4c1.5 2 2.9 3.2 4.7 3.2 3.3 0 5-3.2 3.6-6.4L22.2 6.85c-.9-2-2.5-3.1-4.2-3.1Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
@@ -19,7 +19,7 @@ const Navbar = () => (
       <Link
         href="/catalog"
         aria-label="Buscar alojamientos"
-        className="col-span-2 row-start-2 flex min-w-0 items-center justify-between rounded-full border border-zinc-200 px-4 py-2 shadow-sm transition-shadow hover:shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2"
+        className="col-span-2 row-start-2 flex min-w-0 items-center justify-between rounded-full border border-zinc-200 px-4 py-2 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium text-zinc-800">
@@ -41,12 +41,6 @@ const Navbar = () => (
       </Link>
 
       <div className="col-start-2 row-start-1 flex items-center justify-end gap-3 sm:col-start-3">
-        <Link
-          href="/catalog"
-          className="hidden rounded-full px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 lg:inline-flex"
-        >
-          Conviértete en anfitrión
-        </Link>
         <span
           role="img"
           aria-label="Menú de usuario"
