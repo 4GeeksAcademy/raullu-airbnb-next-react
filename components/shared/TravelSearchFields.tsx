@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import type { SearchCriteria } from "@/components/shared/SearchContext";
 
 interface TravelSearchFieldsProps {
@@ -22,6 +23,21 @@ const TravelSearchFields = ({
   onNavigate,
   compact = false,
 }: TravelSearchFieldsProps) => {
+  const openDatePicker = (event: MouseEvent<HTMLLabelElement>) => {
+    if (event.target instanceof HTMLInputElement) return;
+
+    const input = event.currentTarget.querySelector<HTMLInputElement>(
+      'input[type="date"]',
+    );
+    if (!input) return;
+
+    try {
+      input.showPicker();
+    } catch {
+      input.focus();
+    }
+  };
+
   const labelClass = compact
     ? "block min-w-0 rounded-xl border border-zinc-200 px-4 py-3"
     : "min-w-0 flex-1 px-4 py-2";
@@ -47,7 +63,7 @@ const TravelSearchFields = ({
         />
       </label>
       {!compact && <span aria-hidden="true" className="h-9 border-l border-zinc-200" />}
-      <label className={labelClass}>
+      <label className={labelClass} onClick={openDatePicker}>
         <span className="block text-xs font-semibold text-zinc-800">Llegada</span>
         <input
           type="date"
@@ -59,7 +75,7 @@ const TravelSearchFields = ({
         />
       </label>
       {!compact && <span aria-hidden="true" className="h-9 border-l border-zinc-200" />}
-      <label className={labelClass}>
+      <label className={labelClass} onClick={openDatePicker}>
         <span className="block text-xs font-semibold text-zinc-800">Salida</span>
         <input
           type="date"

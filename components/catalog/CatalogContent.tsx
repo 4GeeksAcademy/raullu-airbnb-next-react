@@ -12,8 +12,8 @@ import { useSearchContext } from "@/components/shared/SearchContext";
 const CatalogContent = () => {
   const [sortOrder, setSortOrder] = useState<SortOrder>("price-asc");
   const [pagination, setPagination] = useState({ filterKey: "", page: 1 });
-  const { destination } = useSearchContext();
-  const matchingRooms = filterRooms(rooms, { destination });
+  const { destination, guests } = useSearchContext();
+  const matchingRooms = filterRooms(rooms, { destination, guests });
   const sortedRooms = [...matchingRooms].sort((firstRoom, secondRoom) =>
     sortOrder === "price-asc"
       ? firstRoom.pricePerNight - secondRoom.pricePerNight
@@ -21,7 +21,7 @@ const CatalogContent = () => {
   );
   const pageSize = 15;
   const totalPages = Math.ceil(sortedRooms.length / pageSize);
-  const filterKey = `${destination.trim().toLowerCase()}:${sortOrder}`;
+  const filterKey = `${destination.trim().toLowerCase()}:${guests}:${sortOrder}`;
   const currentPage = pagination.filterKey === filterKey ? pagination.page : 1;
   const pageRooms = sortedRooms.slice(
     (currentPage - 1) * pageSize,
@@ -33,7 +33,10 @@ const CatalogContent = () => {
   const changePage = (page: number) => setPagination({ filterKey, page });
   const changeSortOrder = (nextSortOrder: SortOrder) => {
     setSortOrder(nextSortOrder);
-    setPagination({ filterKey: `${destination.trim().toLowerCase()}:${nextSortOrder}`, page: 1 });
+    setPagination({
+      filterKey: `${destination.trim().toLowerCase()}:${guests}:${nextSortOrder}`,
+      page: 1,
+    });
   };
 
   return (

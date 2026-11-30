@@ -3,6 +3,7 @@ import type { Room } from "@/types/room";
 export interface RoomFilters {
   destination?: string;
   categoryId?: string;
+  guests?: number;
 }
 
 const normalizeText = (value: string): string =>
@@ -14,6 +15,7 @@ const normalizeText = (value: string): string =>
 
 export const filterRooms = (rooms: Room[], filters: RoomFilters): Room[] => {
   const destination = normalizeText(filters.destination ?? "");
+  const guests = Math.max(1, filters.guests ?? 1);
 
   return rooms.filter((room) => {
     const matchesDestination =
@@ -22,7 +24,8 @@ export const filterRooms = (rooms: Room[], filters: RoomFilters): Room[] => {
       normalizeText(room.location).includes(destination);
     const matchesCategory =
       !filters.categoryId || room.category.id === filters.categoryId;
+    const matchesCapacity = room.maxGuests >= guests;
 
-    return matchesDestination && matchesCategory;
+    return matchesDestination && matchesCategory && matchesCapacity;
   });
 };

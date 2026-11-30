@@ -13,7 +13,7 @@ import { useSearchContext } from "@/components/shared/SearchContext";
 import type { Room } from "@/types/room";
 
 const HomeContent = () => {
-  const { destination } = useSearchContext();
+  const { destination, guests } = useSearchContext();
   const [allRooms, setAllRooms] = useState<Room[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategoryId, setSelectedCategoryId] = useState(
@@ -23,12 +23,13 @@ const HomeContent = () => {
     () =>
       filterRooms(allRooms, {
         destination,
+        guests,
         categoryId:
           selectedCategoryId === ALL_CATEGORIES_ID
             ? undefined
             : selectedCategoryId,
       }),
-    [allRooms, destination, selectedCategoryId],
+    [allRooms, destination, guests, selectedCategoryId],
   );
 
   useEffect(() => {
