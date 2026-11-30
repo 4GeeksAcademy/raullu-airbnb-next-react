@@ -1,8 +1,11 @@
+import { Suspense } from "react";
+import RoomDetailContent from "@/components/room/RoomDetailContent";
+import LoadingIndicator from "@/components/shared/LoadingIndicator";
+
 const RoomDetailPage = () => (
-  <main className="min-h-screen p-6 text-zinc-900">
-    <h1 className="text-2xl font-semibold">Detalle del alojamiento</h1>
-    <p className="mt-2 text-zinc-600">Página provisional del alojamiento.</p>
-  </main>
+	<Suspense fallback={<LoadingIndicator label="Cargando alojamiento..." />}>
+		<RoomDetailContent />
+	</Suspense>
 );
 
 export default RoomDetailPage;
