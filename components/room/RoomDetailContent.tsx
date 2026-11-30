@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getRoomById } from "@/data/rooms";
+import Amenities from "@/components/room/Amenities";
 import HostInfo from "@/components/room/HostInfo";
 import PhotoGallery from "@/components/room/PhotoGallery";
 import RoomHeader from "@/components/room/RoomHeader";
@@ -53,6 +54,7 @@ const RoomDetailContent = () => {
                 guestCapacity={room.maxGuests}
               />
               <HostInfo host={room.host} />
+              <Amenities amenities={room.amenities} />
             </div>
           ) : (
             <div>
