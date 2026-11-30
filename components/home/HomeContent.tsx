@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, rooms as initialRooms } from "@/data/rooms";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
@@ -18,26 +18,49 @@ const categoryIcons: Record<string, string> = {
   piscinas: "M3 5v13m6-13v13m6-13v13m6-13v13M2 10h20M2 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1",
 };
 
+const filterRoomsBySearch = (sourceRooms: Room[], searchText: string): Room[] => {
+  const query = searchText.trim().toLowerCase();
+
+  if (!query) {
+    return sourceRooms;
+  }
+
+  return sourceRooms.filter(
+    (room) =>
+      room.title.toLowerCase().includes(query) ||
+      room.location.toLowerCase().includes(query),
+  );
+};
+
 const HomeContent = () => {
   const [searchText, setSearchText] = useState("");
-  const [rooms, setRooms] = useState<Room[]>([]);
+  const [allRooms, setAllRooms] = useState<Room[]>([]);
+  const [visibleRooms, setVisibleRooms] = useState<Room[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const searchTextRef = useRef("");
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      setRooms(initialRooms);
+      setAllRooms(initialRooms);
+      setVisibleRooms(filterRoomsBySearch(initialRooms, searchTextRef.current));
       setIsLoading(false);
     }, 1000);
 
     return () => clearTimeout(timeoutId);
   }, []);
 
+  const handleSearchChange = (value: string) => {
+    searchTextRef.current = value;
+    setSearchText(value);
+    setVisibleRooms(filterRoomsBySearch(allRooms, value));
+  };
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8 lg:px-8">
         <div className="mx-auto max-w-2xl">
-          <SearchBar value={searchText} onChange={setSearchText} />
+          <SearchBar value={searchText} onChange={handleSearchChange} />
         </div>
 
         <div className="-mx-4 mt-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
@@ -81,8 +104,8 @@ const HomeContent = () => {
           </h1>
           {isLoading ? (
             <LoadingIndicator />
-          ) : rooms.length > 0 ? (
-            <RoomGrid rooms={rooms} />
+          ) : visibleRooms.length > 0 ? (
+            <RoomGrid rooms={visibleRooms} />
           ) : (
             <EmptyState
               title="No hay alojamientos disponibles"
