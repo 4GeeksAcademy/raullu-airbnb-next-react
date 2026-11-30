@@ -1,37 +1,31 @@
+"use client";
+
+import { useState } from "react";
 import { rooms } from "@/data/rooms";
+import ResultsHeader, { type SortOrder } from "@/components/catalog/ResultsHeader";
 import Navbar from "@/components/shared/Navbar";
 import RoomGrid from "@/components/shared/RoomGrid";
 
-const CatalogContent = () => (
-  <div className="min-h-screen bg-white">
-    <Navbar />
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm text-zinc-500">Explora opciones para tu viaje</p>
-          <h1 className="mt-1 text-xl font-semibold text-zinc-900 sm:text-2xl">
-            {rooms.length} alojamientos disponibles
-          </h1>
-        </div>
-        <div className="flex items-center gap-3 text-sm text-zinc-700">
-          <span>Ordenar por</span>
-          <button
-            type="button"
-            aria-label="Ordenación de alojamientos, próximamente"
-            disabled
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2 font-medium text-zinc-500"
-          >
-            Recomendados
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none">
-              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
-      </header>
+const CatalogContent = () => {
+  const [sortOrder, setSortOrder] = useState<SortOrder>("price-asc");
+  const sortedRooms = [...rooms].sort((firstRoom, secondRoom) =>
+    sortOrder === "price-asc"
+      ? firstRoom.pricePerNight - secondRoom.pricePerNight
+      : secondRoom.pricePerNight - firstRoom.pricePerNight,
+  );
 
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <ResultsHeader
+          resultCount={rooms.length}
+          sortOrder={sortOrder}
+          onChange={setSortOrder}
+        />
       <div className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] md:gap-6 lg:gap-8">
         <section aria-label="Resultados de alojamientos" className="min-w-0">
-          <RoomGrid rooms={rooms} />
+          <RoomGrid rooms={sortedRooms} />
         </section>
 
         <aside aria-labelledby="map-placeholder-title" className="min-w-0 md:sticky md:top-6 md:self-start">
@@ -50,8 +44,9 @@ const CatalogContent = () => (
           </div>
         </aside>
       </div>
-    </main>
-  </div>
-);
+      </main>
+    </div>
+  );
+};
 
 export default CatalogContent;
