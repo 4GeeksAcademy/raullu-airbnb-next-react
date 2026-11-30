@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getRoomById } from "@/data/rooms";
+import HostInfo from "@/components/room/HostInfo";
 import PhotoGallery from "@/components/room/PhotoGallery";
+import RoomHeader from "@/components/room/RoomHeader";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
 import type { Room } from "@/types/room";
@@ -43,8 +45,14 @@ const RoomDetailContent = () => {
           ) : room ? (
             <div>
               <PhotoGallery key={room.id} photos={room.photos} />
-              <h1 className="text-2xl font-semibold sm:text-3xl">{room.title}</h1>
-              <p className="mt-2 text-zinc-600">{room.location}</p>
+              <RoomHeader
+                title={room.title}
+                location={room.location}
+                rating={room.rating}
+                reviewCount={room.reviewCount}
+                guestCapacity={room.maxGuests}
+              />
+              <HostInfo host={room.host} />
             </div>
           ) : (
             <div>
