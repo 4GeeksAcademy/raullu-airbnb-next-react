@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { rooms } from "@/data/room-inventory";
 import { filterRooms } from "@/lib/room-filters";
-import MapPlaceholder from "@/components/catalog/MapPlaceholder";
+import RoomMap from "@/components/catalog/RoomMap";
 import ResultsHeader, { type SortOrder } from "@/components/catalog/ResultsHeader";
 import EmptyState from "@/components/shared/EmptyState";
 import RoomGrid from "@/components/shared/RoomGrid";
@@ -43,7 +43,7 @@ const CatalogContent = () => {
     <div className="min-h-screen bg-white">
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] md:gap-6 lg:gap-8">
-          <MapPlaceholder rooms={sortedRooms} />
+          <RoomMap rooms={sortedRooms} />
           <section aria-label="Resultados de alojamientos" className="min-w-0 md:col-start-1 md:row-start-1">
             <ResultsHeader
               resultCount={sortedRooms.length}
