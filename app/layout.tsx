@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Footer from "@/components/shared/Footer";
+import Navbar from "@/components/shared/Navbar";
+import { SearchProvider } from "@/components/shared/SearchContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +12,11 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: LayoutProps<"/">) => (
     <html lang="es">
       <body className="min-h-screen bg-white text-zinc-900 antialiased">
-        {children}
+        <SearchProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </SearchProvider>
       </body>
     </html>
 );

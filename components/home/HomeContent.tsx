@@ -1,84 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { categories, rooms as initialRooms } from "@/data/rooms";
+import { useEffect, useMemo, useState } from "react";
+import { categories, rooms as initialRooms } from "@/data/room-inventory";
+import { filterRooms } from "@/lib/room-filters";
 import CategoryFilter, {
   ALL_CATEGORIES_ID,
 } from "@/components/home/CategoryFilter";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
-import Navbar from "@/components/shared/Navbar";
 import RoomGrid from "@/components/shared/RoomGrid";
-import SearchBar from "@/components/shared/SearchBar";
+import { useSearchContext } from "@/components/shared/SearchContext";
 import type { Room } from "@/types/room";
 
-const filterRooms = (
-  sourceRooms: Room[],
-  searchText: string,
-  selectedCategoryId: string,
-): Room[] => {
-  const query = searchText.trim().toLowerCase();
-
-  return sourceRooms.filter((room) => {
-    const matchesSearch =
-      !query ||
-      room.title.toLowerCase().includes(query) ||
-      room.location.toLowerCase().includes(query);
-    const matchesCategory =
-      selectedCategoryId === ALL_CATEGORIES_ID ||
-      room.category.id === selectedCategoryId;
-
-    return matchesSearch && matchesCategory;
-  });
-};
-
 const HomeContent = () => {
-  const [searchText, setSearchText] = useState("");
+  const { destination } = useSearchContext();
   const [allRooms, setAllRooms] = useState<Room[]>([]);
-  const [visibleRooms, setVisibleRooms] = useState<Room[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const searchTextRef = useRef("");
   const [selectedCategoryId, setSelectedCategoryId] = useState(
     ALL_CATEGORIES_ID,
   );
-  const selectedCategoryIdRef = useRef(ALL_CATEGORIES_ID);
+  const visibleRooms = useMemo(
+    () =>
+      filterRooms(allRooms, {
+        destination,
+        categoryId:
+          selectedCategoryId === ALL_CATEGORIES_ID
+            ? undefined
+            : selectedCategoryId,
+      }),
+    [allRooms, destination, selectedCategoryId],
+  );
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setAllRooms(initialRooms);
-      setVisibleRooms(
-        filterRooms(
-          initialRooms,
-          searchTextRef.current,
-          selectedCategoryIdRef.current,
-        ),
-      );
       setIsLoading(false);
     }, 1000);
 
     return () => clearTimeout(timeoutId);
   }, []);
 
-  const handleSearchChange = (value: string) => {
-    searchTextRef.current = value;
-    setSearchText(value);
-    setVisibleRooms(filterRooms(allRooms, value, selectedCategoryId));
-  };
-
-  const handleCategorySelect = (categoryId: string) => {
-    selectedCategoryIdRef.current = categoryId;
+  const handleCategorySelect = (categoryId: string) =>
     setSelectedCategoryId(categoryId);
-    setVisibleRooms(filterRooms(allRooms, searchText, categoryId));
-  };
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
       <main className="mx-auto max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8 lg:px-8">
-        <div className="mx-auto max-w-2xl">
-          <SearchBar value={searchText} onChange={handleSearchChange} />
-        </div>
-
         <CategoryFilter
           categories={categories}
           selectedCategoryId={selectedCategoryId}

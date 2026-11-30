@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { getRoomById } from "@/data/rooms";
+import { getRoomById } from "@/data/room-inventory";
 import RoomDetailView from "@/components/room/RoomDetailView";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
@@ -28,7 +28,7 @@ const RoomDetailContent = () => {
 
   return (
     <main className="min-h-screen bg-white px-4 py-6 text-zinc-900 sm:px-6 sm:py-8">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-7xl">
         <Link
           href="/catalog"
           className="inline-flex items-center gap-2 text-sm font-medium text-zinc-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
