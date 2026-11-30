@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getRoomById } from "@/data/rooms";
+import PhotoGallery from "@/components/room/PhotoGallery";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
 import type { Room } from "@/types/room";
@@ -41,6 +42,7 @@ const RoomDetailContent = () => {
             <LoadingIndicator label="Cargando alojamiento..." />
           ) : room ? (
             <div>
+              <PhotoGallery key={room.id} photos={room.photos} />
               <h1 className="text-2xl font-semibold sm:text-3xl">{room.title}</h1>
               <p className="mt-2 text-zinc-600">{room.location}</p>
             </div>
