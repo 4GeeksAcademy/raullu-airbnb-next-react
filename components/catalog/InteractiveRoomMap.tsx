@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import {
   CircleMarker,
   MapContainer,
   Popup,
-  TileLayer,
   Tooltip,
-  useMap,
 } from "react-leaflet";
+import FitMapToRooms from "@/components/catalog/FitMapToRooms";
+import MapTiles from "@/components/catalog/MapTiles";
 import "leaflet/dist/leaflet.css";
 import { roomCoordinates } from "@/data/room-coordinates";
 import type { Room } from "@/types/room";
@@ -29,31 +29,8 @@ const priceFormatter = new Intl.NumberFormat("es-ES", {
   maximumFractionDigits: 0,
 });
 
-const FitMapToRooms = ({ points }: { points: MapPoint[] }) => {
-  const map = useMap();
-
-  useEffect(() => {
-    if (points.length === 0) {
-      map.setView([40.4168, -3.7038], 5);
-      return;
-    }
-
-    if (points.length === 1) {
-      map.setView(points[0].position, 12);
-      return;
-    }
-
-    map.fitBounds(points.map((point) => point.position), {
-      padding: [32, 32],
-      maxZoom: 7,
-    });
-  }, [map, points]);
-
-  return null;
-};
-
 const InteractiveRoomMap = ({ rooms }: InteractiveRoomMapProps) => {
-  const points = useMemo(
+  const points = useMemo<MapPoint[]>(
     () =>
       rooms.flatMap((room) => {
         const coordinates = roomCoordinates[room.id];
@@ -66,20 +43,18 @@ const InteractiveRoomMap = ({ rooms }: InteractiveRoomMapProps) => {
       }),
     [rooms],
   );
+  const positions = useMemo(() => points.map((point) => point.position), [points]);
 
   return (
     <MapContainer
       center={[40.4168, -3.7038]}
       zoom={5}
-      minZoom={3}
+      minZoom={1}
       scrollWheelZoom={false}
       className="z-0 h-full w-full"
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <FitMapToRooms points={points} />
+      <MapTiles />
+      <FitMapToRooms positions={positions} />
       {points.map(({ room, position }) => (
         <CircleMarker
           key={room.id}

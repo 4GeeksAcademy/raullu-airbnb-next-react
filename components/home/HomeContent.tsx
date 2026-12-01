@@ -3,17 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { categories, rooms as initialRooms } from "@/data/room-inventory";
 import { filterRooms } from "@/lib/room-filters";
+import { getHomeSections } from "@/lib/home-sections";
 import CategoryFilter, {
   ALL_CATEGORIES_ID,
 } from "@/components/home/CategoryFilter";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingIndicator from "@/components/shared/LoadingIndicator";
-import RoomGrid from "@/components/shared/RoomGrid";
-import { useSearchContext } from "@/components/shared/SearchContext";
+import HomeSection from "@/components/home/HomeSection";
 import type { Room } from "@/types/room";
 
 const HomeContent = () => {
-  const { destination, guests } = useSearchContext();
   const [allRooms, setAllRooms] = useState<Room[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategoryId, setSelectedCategoryId] = useState(
@@ -22,14 +21,12 @@ const HomeContent = () => {
   const visibleRooms = useMemo(
     () =>
       filterRooms(allRooms, {
-        destination,
-        guests,
         categoryId:
           selectedCategoryId === ALL_CATEGORIES_ID
             ? undefined
             : selectedCategoryId,
       }),
-    [allRooms, destination, guests, selectedCategoryId],
+    [allRooms, selectedCategoryId],
   );
 
   useEffect(() => {
@@ -43,6 +40,7 @@ const HomeContent = () => {
 
   const handleCategorySelect = (categoryId: string) =>
     setSelectedCategoryId(categoryId);
+  const sections = getHomeSections(visibleRooms, categories);
 
   return (
     <div className="min-h-screen bg-white">
@@ -60,7 +58,16 @@ const HomeContent = () => {
           {isLoading ? (
             <LoadingIndicator />
           ) : visibleRooms.length > 0 ? (
-            <RoomGrid rooms={visibleRooms} />
+            <div className="space-y-12">
+              {sections.map((section) => (
+                <HomeSection
+                  key={section.id}
+                  title={section.title}
+                  href={section.href}
+                  rooms={section.rooms}
+                />
+              ))}
+            </div>
           ) : (
             <EmptyState
               title="No hay alojamientos disponibles"

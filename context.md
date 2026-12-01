@@ -1,5 +1,15 @@
 # Contexto del proyecto
 
+## Cambios de requisitos vigentes (1 de diciembre de 2026)
+
+Estas decisiones sustituyen las referencias anteriores a búsqueda en tiempo real y mapa provisional:
+
+- Escribir en el buscador solo modifica el borrador. La lupa envía los criterios a `/catalog` mediante parámetros de URL; el Catálogo filtra con esos parámetros y no mientras se escribe. Recargar o compartir esa URL conserva la búsqueda.
+- La Home agrupa alojamientos por países e intercala secciones temáticas de playa y montaña cuando hay resultados, tomando como referencia `references/home-pc-airbnb.png`. Sus titulares abren el Catálogo filtrado por país o categoría. Las categorías siguen filtrando estas secciones; el borrador del buscador no las modifica.
+- El mapa usa Leaflet con teselas de CARTO y atribución a CARTO/OpenStreetMap, sin claves ni nuevas dependencias. Esta es una excepción al alcance inicial sin servicios externos; los alojamientos y sus coordenadas siguen siendo datos ficticios locales.
+- El encuadre incluye todos los alojamientos del resultado, no solo la página visible del listado. Ajusta el zoom al espacio disponible y a las ubicaciones, con un pequeño margen; para una sola ubicación muestra el entorno urbano. Si cambia el tamaño del contenedor, recalcula el encuadre.
+- Si falla el fondo del mapa, se avisa y se permite reintentarlo sin ocultar las ubicaciones. No se implementan geocodificación, backend ni reservas reales.
+
 ## 1. Contexto y objetivo
 
 Un estudio de diseño de producto quiere validar la arquitectura de componentes de una futura plataforma de alquiler vacacional tomando Airbnb como referencia. El proyecto reconstruirá de forma simplificada tres vistas principales de Airbnb y permitirá experimentar con componentes reutilizables, estado y navegación.
@@ -163,7 +173,7 @@ Antes de implementar cada vista, se analizará una captura de la interfaz origin
 
 ## 12. Especificaciones visuales pendientes
 
-Estas secciones documentan capturas ya analizadas o pendientes. Solo se registran observaciones de imágenes proporcionadas; las decisiones de implementación se distinguen de lo visible en cada referencia.
+Estas secciones se completarán mediante prompts de visión cuando se proporcionen las capturas reales de Airbnb. No se anticipan observaciones visuales específicas.
 
 ### Home
 
@@ -175,7 +185,7 @@ Estas secciones documentan capturas ya analizadas o pendientes. Solo se registra
 
 ### Detalle
 
-**Estado:** captura analizada; especificación documentada en «Especificación visual: Detalle».
+**Estado:** pendiente de captura y análisis.
 
 ## Especificación visual: Home
 
@@ -340,102 +350,3 @@ La captura solo muestra móvil; la adaptación siguiente es una propuesta para c
 - Ocultar o adaptar la barra inferior de móvil en favor de la navegación compartida de escritorio.
 
 Las secciones de hoteles destacados, fechas similares y el botón «Mostrar más» se observan en la imagen, pero son contenido secundario. No forman parte de los requisitos mínimos del Catálogo y su inclusión se decidirá después de completar resultados, ordenación y placeholder.
-
-## Especificación visual: Detalle
-
-**Referencia:** `references/detalle-airbnb.png`, captura móvil indicada como viewport de 375 px. La imagen muestra una página larga y desplazable de un alojamiento en Toledo.
-
-### Elementos observados en la captura
-
-- Una fotografía principal a todo el ancho, con botón circular de volver arriba a la izquierda y acciones de compartir y guardar arriba a la derecha. En la esquina inferior aparece el contador `1 / 44`.
-- Un panel blanco que se superpone parcialmente a la imagen, con esquinas superiores muy redondeadas. Contiene el título centrado, tipo de alojamiento, ubicación y resumen de viajeros, dormitorios, camas y baños.
-- Una fila de valoración, recomendación y número de reseñas, separada por divisores verticales.
-- Una fila del anfitrión con avatar, nombre, condición de Superanfitrión y años de experiencia.
-- Filas de destacados con iconos y texto sobre ubicación, equipamiento, anfitriones y un descuento. Después aparecen descripción con botón «Mostrar más» y un bloque destacado de valoración/recomendación.
-- Una sección de reseñas con temas resumidos en chips, reseñas en carrusel y un botón para mostrar todas.
-- Servicios con una imagen o tarjeta de categoría, lista de amenities con iconos y botón para mostrar todas las comodidades.
-- Secciones de dormitorios, mapa de ubicación con descripción, calendario de disponibilidad, perfil ampliado del anfitrión, normas y seguridad, y alojamientos cercanos.
-- Una barra de reserva fija en la parte inferior mientras se desplaza la página, con precio total/fechas y botón rosa rojizo «Reservar». El pie de enlaces aparece después del contenido.
-
-### Estilos y jerarquía observados
-
-- Fondo blanco, texto oscuro y metadatos en gris; separadores finos marcan el cambio entre bloques.
-- La fotografía inicial ocupa todo el ancho y es el principal foco visual. El panel de contenido comienza sobre ella y continúa en una columna con márgenes laterales regulares.
-- Título y encabezados de sección usan tipografía sans serif grande y de peso medio o alto. Los datos secundarios y descripciones tienen menor contraste.
-- Los botones secundarios son grises muy claros, con esquinas redondeadas; el botón de reserva usa un acento rosa rojizo saturado.
-- Avatares e iconos acompañan la información de anfitrión, servicios y normas. Las reseñas y fotos de dormitorios se disponen horizontalmente cuando el contenido excede el ancho móvil.
-- La barra de reserva permanece fija en el borde inferior, separada del contenido y con espacio suficiente para el CTA táctil.
-
-### Requisitos del ejercicio frente a lo observado
-
-| Tema | En la captura | Requisito para esta aplicación |
-| --- | --- | --- |
-| Galería | Imagen principal y contador `1 / 44`; se ven botones de volver, compartir y guardar. No hay botones explícitos anterior/siguiente en la captura. | Galería con navegación anterior y siguiente e indicador de posición. |
-| Cabecera | Título, tipo, ubicación, capacidad, camas/baños, valoración y reseñas. | Cabecera con título, valoración, número de reseñas y ubicación. |
-| Anfitrión | Avatar, nombre, Superanfitrión y experiencia; hay una sección ampliada más abajo. | Mostrar información del anfitrión. |
-| Servicios | Sección de comodidades como lista con iconos, precedida por una tarjeta con imagen. | Presentar los servicios en una cuadrícula. |
-| Reserva | Barra fija con precio total y CTA. No se ve el precio por noche ni un contador de huéspedes en esta barra. | Tarjeta de reserva con precio por noche, contador de huéspedes y CTA. |
-| Carga | No aparece un estado de carga en la imagen. | Simular carga local del alojamiento usando su identificador de ruta. |
-
-También se observan descripción ampliable, reseñas, dormitorios, mapa, calendario, normas, seguridad, alojamientos cercanos, compartir/guardar y pie de página. Son contenido secundario o interacciones visibles, pero no sustituyen los cinco requisitos anteriores. No se integrará un mapa externo ni se harán reservas reales; calendario funcional, reseñas completas y otras expansiones quedan fuera del mínimo.
-
-### Componentes, responsabilidades y props
-
-| Componente | Responsabilidad y props previstas | Estado local | Reutilización |
-| --- | --- | --- | --- |
-| `RoomDetailPage` | Entrada de `/rooms/[id]`. En Next.js 16 recibe `params: Promise<{ id: string }>` (o el helper `PageProps<"/rooms/[id]">`), espera los parámetros y pasa `roomId: string` a `RoomDetailContent`. | No; es un componente de servidor. | Solo Detalle. |
-| `RoomDetailContent` | Orquesta la carga local y compone el detalle. Prop: `roomId: string`. Mantiene `room: Room | null`, `isLoading: boolean`, `guestCount: number` y el estado de confirmación local del CTA si se simula. | Sí. `useEffect` depende de `roomId` y simula con `setTimeout` la búsqueda en los datos locales; limpia el temporizador al desmontar o cambiar el ID. Resuelve alojamiento inexistente con un estado vacío. | Coordinador específico del Detalle. |
-| `PhotoGallery` | Muestra foto actual, contador y controles anterior/siguiente. Props: `photos: RoomPhoto[]`, donde `RoomPhoto` contiene `src: string` y `alt: string`. | Sí; `currentIndex: number` pertenece a la galería. | Puede reutilizarse en otra galería; no es necesario para las tarjetas. |
-| `RoomHeader` | Muestra título, ubicación, valoración, reseñas y resumen de capacidad. Props: `title: string`, `location: string`, `rating: number`, `reviewCount: number`, `guestCapacity: number`, `bedroomCount: number`, `bedCount: number`, `bathroomCount: number`. | No. | Específico de Detalle. |
-| `HostInfo` | Presenta el resumen de avatar, nombre, distintivo y experiencia. Prop: `host: HostProfile`; `HostProfile` tendrá `name: string`, `avatar: string`, `yearsExperience: number` y `isSuperhost?: boolean`. | No. | Podría reutilizarse en una tarjeta o resumen futuro. |
-| `HostProfileSection` | Amplía la información del anfitrión con métricas, biografía, coanfitriones e información de contacto. Props: `host: HostProfile`, `coHosts?: HostProfile[]`. | No. | Específico de Detalle. |
-| `HighlightsList` | Resume atributos destacados con icono, título y descripción. Props: `items: RoomHighlight[]`; cada elemento tendrá `id`, `title`, `description` e `icon`. | No. | Específico de Detalle. |
-| `DescriptionSection` | Presenta la descripción del alojamiento con expansión «Mostrar más». Props: `text: string`, `collapsedLength?: number`. | Sí, `isExpanded: boolean`, solo si se implementa la expansión. | Patrón reutilizable para contenido largo. |
-| `ReviewsSection` | Muestra valoración, temas destacados y una muestra de reseñas. Props: `rating: number`, `reviewCount: number`, `reviews: Review[]`; cada reseña tendrá autor, avatar, ubicación, fecha, puntuación y texto. | No para la muestra estática; una expansión/modal sería posterior. | Puede compartirse en otros detalles, no entre las tres vistas mínimas. |
-| `AmenitiesSection` | Presenta la cuadrícula de servicios. Props: `amenities: Amenity[]`; cada elemento tendrá `id: string`, `label: string` e `icon: string`. | No para la cuadrícula inicial; `isExpanded` solo si se implementa «Mostrar todas». | Específico de Detalle. |
-| `BedroomSection` | Presenta dormitorios con foto, nombre y tipo de cama. Props: `bedrooms: Bedroom[]`; cada elemento tendrá `id`, `name`, `bedDescription` e `image`. | No. | Específico de Detalle. |
-| `LocationSection` | Muestra ubicación, descripción y un área geográfica provisional. Props: `location: RoomLocation`, con `city`, `region`, `country` y `description`. | No. | Podría compartirse como resumen de ubicación; el mapa es opcional y no interactivo. |
-| `AvailabilitySection` | Representa las fechas y calendario que se ven en la captura. Props: `dateLabel: string`; datos adicionales solo si se aprueba su alcance. | Sin estado en el MVP. Selección de fechas sería estado local opcional y no es requisito funcional actual. | No para las vistas mínimas. |
-| `GuestCounter` | Permite aumentar o reducir huéspedes respetando límites. Props: `value: number`, `min: number`, `max: number`, `onChange: (value: number) => void`. | No; controlado por `RoomDetailContent`. | Se puede reutilizar en buscador o reserva. |
-| `HouseRulesSection` | Agrupa normas, seguridad, llegada y cancelación que aparecen en la captura. Props: `items: HouseRule[]`; cada elemento tendrá `id: string`, `title: string`, `description: string` e `icon: string`. | No, salvo que se añadan paneles desplegables. | Específico de Detalle. |
-| `BookingCard` | Muestra precio por noche y CTA; contiene `GuestCounter`. Props: `pricePerNight: number`, `currency: string`, `guestCount: number`, `minGuests: number`, `maxGuests: number`, `onGuestCountChange: (value: number) => void`, `isReservationStarted: boolean`, `onReserve: () => void`. | No; valores y acción provienen del padre. | Solo Detalle en el alcance actual. |
-| `LoadingIndicator` | Comunica que el alojamiento está cargando. Prop opcional: `label?: string`. | No; recibe el estado del padre. | Reutilizable desde Home y Catálogo. |
-| `EmptyState` | Comunica que el alojamiento no existe. Props: `title: string`, `message: string`. | No. | Reutilizable desde Home y Catálogo. |
-| `NearbyRoomsSection` | Agrupa alojamientos cercanos, visibles al final de la captura. Prop: `rooms: Room[]`; usa `RoomGrid` y `RoomCard`. | No. | Específico de Detalle, con tarjetas reutilizadas de Home/Catálogo. |
-| `BottomNavigation` | Navegación móvil fija. Props: `items: NavItem[]`, `activeHref: string`; enlaces internos con `Link`. | No; destino derivado de la ruta. | Compartido entre páginas. |
-| `Footer` | Presenta grupos de enlaces finales, si se incluye en el alcance. Prop: `groups: FooterLinkGroup[]`. | No. | Compartido entre páginas. |
-
-El tipo `Room` ya previsto en `/types` será la fuente de los datos del detalle. `RoomDetailContent` contiene el único `useEffect` necesario: convierte `roomId` en una búsqueda simulada en datos locales. La galería controla su índice; el contador se mantiene en el padre para que tarjeta y selector no dupliquen estado. `BookingCard` solo simula el inicio de la reserva y no procesa pagos.
-
-### Relación padre e hijo
-
-```text
-RoomDetailPage (servidor; espera params y obtiene id)
-└── RoomDetailContent (cliente; carga local y estado compartido)
-	├── LoadingIndicator | EmptyState
-	├── PhotoGallery
-	├── RoomHeader
-	├── HostInfo
-	├── HighlightsList (visible en captura)
-	├── DescriptionSection (secundario)
-	├── ReviewsSection (secundario)
-	├── AmenitiesSection
-	├── BedroomSection (secundario)
-	├── LocationSection (secundario; mapa provisional)
-	├── AvailabilitySection (secundario)
-	├── HostProfileSection (detalle ampliado, opcional)
-	├── HouseRulesSection (secundario)
-	├── BookingCard
-	│   └── GuestCounter
-	├── NearbyRoomsSection (opcional)
-	├── BottomNavigation
-	└── Footer (opcional)
-```
-
-`RoomDetailPage` debe ser un componente `const` asíncrono por el `params` Promise de Next 16. `RoomDetailContent` necesita `"use client"` por `useState` y `useEffect`; sus componentes de presentación pueden ser componentes de servidor/cliente simples con props tipadas según su uso.
-
-### Distribución responsive
-
-**Móvil, 375 px — observado y requerido:** galería a todo el ancho en la parte superior, controles superpuestos y contador; panel blanco que empieza sobre la foto; contenido en una columna; secciones separadas por divisores y elementos desplazables horizontalmente cuando se muestran reseñas o dormitorios. La barra de reserva permanece fija abajo. El contador de huéspedes debe incorporarse aunque no se vea en la captura, dentro del bloque de reserva sin ocultar el contenido.
-
-**Desde 768 px — propuesta, no observable en la captura:** usar un contenedor centrado y más ancho; presentar la galería como mosaico de varias fotos; colocar datos y secciones principales en la columna izquierda y `BookingCard` en una columna derecha, sticky durante el desplazamiento si cabe. Ocultar la barra móvil compacta o convertirla en la tarjeta lateral. Mantener servicios y reseñas en rejillas o filas legibles y evitar que el texto se extienda demasiado.

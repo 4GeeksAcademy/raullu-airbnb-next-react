@@ -1,19 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { rooms } from "@/data/room-inventory";
 import { filterRooms } from "@/lib/room-filters";
 import RoomMap from "@/components/catalog/RoomMap";
 import ResultsHeader, { type SortOrder } from "@/components/catalog/ResultsHeader";
 import EmptyState from "@/components/shared/EmptyState";
 import RoomGrid from "@/components/shared/RoomGrid";
-import { useSearchContext } from "@/components/shared/SearchContext";
 
 const CatalogContent = () => {
   const [sortOrder, setSortOrder] = useState<SortOrder>("price-asc");
   const [pagination, setPagination] = useState({ filterKey: "", page: 1 });
-  const { destination, guests } = useSearchContext();
-  const matchingRooms = filterRooms(rooms, { destination, guests });
+  const searchParams = useSearchParams();
+  const destination = searchParams.get("destination") ?? "";
+  const requestedGuests = Number(searchParams.get("guests") ?? 1);
+  const guests = Number.isFinite(requestedGuests) ? Math.max(1, requestedGuests) : 1;
+  const categoryId = searchParams.get("category") ?? undefined;
+  const matchingRooms = filterRooms(rooms, { destination, guests, categoryId });
   const sortedRooms = [...matchingRooms].sort((firstRoom, secondRoom) =>
     sortOrder === "price-asc"
       ? firstRoom.pricePerNight - secondRoom.pricePerNight
@@ -21,7 +25,7 @@ const CatalogContent = () => {
   );
   const pageSize = 15;
   const totalPages = Math.ceil(sortedRooms.length / pageSize);
-  const filterKey = `${destination.trim().toLowerCase()}:${guests}:${sortOrder}`;
+  const filterKey = `${destination.trim().toLowerCase()}:${guests}:${sortOrder}:${categoryId ?? ""}`;
   const currentPage = pagination.filterKey === filterKey ? pagination.page : 1;
   const pageRooms = sortedRooms.slice(
     (currentPage - 1) * pageSize,
@@ -34,7 +38,7 @@ const CatalogContent = () => {
   const changeSortOrder = (nextSortOrder: SortOrder) => {
     setSortOrder(nextSortOrder);
     setPagination({
-      filterKey: `${destination.trim().toLowerCase()}:${guests}:${nextSortOrder}`,
+      filterKey: `${destination.trim().toLowerCase()}:${guests}:${nextSortOrder}:${categoryId ?? ""}`,
       page: 1,
     });
   };
